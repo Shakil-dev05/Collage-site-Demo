@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কেন্দুয়া সরকারি কলেজ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+    
+    <!-- Header -->
+    <div class="header">
+        <div class="date-bar">
+            <div id="currentDate"></div>
+            <div class="header-buttons">
+                <button class="header-btn btn-admission" onclick="window.location.href='admission.html'">ভর্তি</button>
+                <button class="header-btn btn-fees" onclick="window.location.href='payment.html'">ফি পেমেন্ট</button>
+                <button class="header-btn btn-fees" onclick="window.location.href='payment-v2.html'">ফি পেমেন্ট v2</button>
+                <button class="header-btn btn-login" onclick="toggleLoginMenu()">লগইন ▼</button>
+                <div class="login-dropdown" id="loginDropdown">
+                    <a href="student-login.html">শিক্ষার্থী লগইন</a>
+                    <a href="teacher-login.html">শিক্ষক লগইন</a>
+                    <a href="admin-login.html">অ্যাডমিন লগইন</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-content">
+            <img src="Collage logo/Logo.jpeg" alt="College Logo" class="college-logo">
+            <div class="college-info">
+                <h1>কেন্দুয়া সরকারি কলেজ</h1>
+                <p>কেন্দুয়া, নেত্রকোনা</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <button class="menu-toggle" onclick="toggleMenu()">☰ মেনু</button>
+            <ul id="navMenu">
+                <li class="active"><a href="#home">প্রচ্ছদ</a></li>
+                <li><a href="#about">পরিচিতি</a></li>
+                <li><a href="#stats">পরিসংখ্যান</a></li>
+                <li><a href="#teachers">শিক্ষকবৃন্দ</a></li>
+                <li><a href="#notice">নোটিশ</a></li>
+                <li><a href="#gallery">গ্যালারি</a></li>
+                <li><a href="#admission">ভর্তি</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h2>স্বাগতম কেন্দুয়া সরকারি কলেজে</h2>
+            <p>জ্ঞান, মূল্যবোধ এবং দক্ষতার মাধ্যমে গড়ে তুলছি দেশের ভবিষ্যৎ</p>
+            <a href="admission.html" class="btn">ভর্তির আবেদন করুন</a>
+        </div>
+    </div>
+
+    <!-- Principal Message -->
+    <section class="principal-section" id="about">
+        <div class="container">
+            <h2 class="section-title">অধ্যক্ষের বাণী</h2>
+            <div class="principal-content">
+                <img src="Principal img/Principal.png" alt="Principal" class="principal-img">
+                <div class="principal-text">
+                    <h3>অধ্যাপক. সুব্রত নন্দী</h3>
+                    <p><strong>অধ্যক্ষ, কেন্দুয়া সরকারি কলেজ</strong></p>
+                    <p style="margin-top: 15px;">
+                        প্রিয় শিক্ষার্থী ও অভিভাবকবৃন্দ, কেন্দুয়া সরকারি কলেজে আপনাদের স্বাগতম। আমরা বিশ্বাস করি শিক্ষা শুধুমাত্র পাঠ্যপুস্তকের মধ্যে সীমাবদ্ধ নয়, বরং এটি সামগ্রিক ব্যক্তিত্ব বিকাশের একটি প্রক্রিয়া। আমাদের অভিজ্ঞ শিক্ষকমণ্ডলী এবং আধুনিক শিক্ষা ব্যবস্থার মাধ্যমে আমরা প্রতিটি শিক্ষার্থীকে তাদের লক্ষ্য অর্জনে সহায়তা করছি। আমাদের প্রতিষ্ঠানে জ্ঞান অর্জনের পাশাপাশি নৈতিক মূল্যবোধ, দেশপ্রেম এবং সামাজিক দায়বদ্ধতা শেখানো হয়। আমি আশা করি আমাদের শিক্ষার্থীরা দেশ ও জাতির সেবায় নিজেদের নিয়োজিত করবে।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="7000">0</div>
+                    <div class="stat-label">শিক্ষার্থী</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            <rect x="2" y="10" width="20" height="3" rx="1"></rect>
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="276">0</div>
+                    <div class="stat-label">শিক্ষক</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="160">0</div>
+                    <div class="stat-label">কর্মচারী</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            <line x1="10" y1="8" x2="16" y2="8"></line>
+                            <line x1="10" y1="12" x2="16" y2="12"></line>
+                            <line x1="10" y1="16" x2="14" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">প্রোগ্রাম</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Notice Board -->
+    <section class="notice-section" id="notice">
+        <div class="container">
+            <h2 class="section-title">সাম্প্রতিক নোটিশ</h2>
+            <div class="notice-board">
+                <div class="notice-item">
+                    <div class="notice-date">
+                        <div class="day">০৩</div>
+                        <div class="month">জানুয়ারি</div>
+                    </div>
+                    <div class="notice-content">
+                        <h4>২০২৬ সালের HSC ও অনার্স ভর্তির আবেদন শুরু</h4>
+                        <p>২০২৬ শিক্ষাবর্ষে একাদশ শ্রেণী ও স্নাতক (অনার্স) প্রথম বর্ষে ভর্তির আবেদন ০৫ জানুয়ারি থেকে শুরু হবে। আগ্রহী শিক্ষার্থীরা অনলাইন বা সরাসরি কলেজে এসে আবেদন করতে পারবেন।</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date">
+                        <div class="day">২৮</div>
+                        <div class="month">ডিসেম্বর</div>
+                    </div>
+                    <div class="notice-content">
+                        <h4>বার্ষিক ক্রীড়া প্রতিযোগিতা ২০২৬</h4>
+                        <p>আগামী ১৫-১৭ জানুয়ারি কলেজের বার্ষিক ক্রীড়া প্রতিযোগিতা অনুষ্ঠিত হবে। সকল শিক্ষার্থীদের অংশগ্রহণ কামনা করা হলো।</p>
+                    </div>
+                </div>
+                <div class="notice-item">
+                    <div class="notice-date">
+                        <div class="day">২০</div>
+                        <div class="month">ডিসেম্বর</div>
+                    </div>
+                    <div class="notice-content">
+                        <h4>শীতকালীন ছুটি ও পরীক্ষার সময়সূচী</h4>
+                        <p>শীতকালীন ছুটি ২৫ ডিসেম্বর থেকে ০৫ জানুয়ারি পর্যন্ত। সেমিস্টার ফাইনাল পরীক্ষা ১০ জানুয়ারি থেকে শুরু হবে।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">ফটো গ্যালারি</h2>
+            <div class="gallery-grid">
+                <img src="gallery img/gallery img 1.jpg" alt="Campus" class="gallery-item">
+                <img src="gallery img/img 2.jpg" alt="Classroom" class="gallery-item">
+                <img src="gallery img/img 3.jpg" alt="Library" class="gallery-item">
+                <img src="gallery img/img 4.jpg" alt="Laboratory" class="gallery-item">
+                <img src="gallery img/img 5.jpg" alt="Sport" class="gallery-item">
+                <img src="gallery img/img 6.jpg" alt="" class="gallery-item">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">যোগাযোগ</h2>
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <h3>📍 ঠিকানা</h3>
+                    <p>কেন্দুয়া সরকারি কলেজ</p>
+                    <p>কলেজ রোড, কেন্দুয়া</p>
+                    <p>নেত্রকোনা - ২৪৬০</p>
+                    <p>বাংলাদেশ</p>
+                </div>
+                
+                <div class="contact-box">
+                    <h3>📞 যোগাযোগ</h3>
+                    <p>☎ অফিস: ০১৭১২-৩৪৫৬৭৮</p>
+                    <p>☎ মোবাইল: ০১৮১৩-৪৫৬৭৮৯</p>
+                    <p>✉ ইমেইল: info@kenduacollege.edu.bd</p>
+                    <p>🌐 ওয়েবসাইট: www.kenduacollege.edu.bd</p>
+                </div>
+            </div>
+
+            <div class="contact-box" style="margin-top: 30px;">
+                <h3>⏰ অফিসের সময়</h3>
+                <p>রবিবার - বৃহস্পতিবার: সকাল ৯:০০ - বিকাল ৫:০০</p>
+                <p>(শুক্রবার ও শনিবার সরকারি ছুটির দিন বন্ধ)</p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h3>আমাদের সাথে যোগাযোগ করুন</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>নাম *</label>
+                        <input type="text" placeholder="আপনার নাম লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ইমেইল *</label>
+                        <input type="email" placeholder="আপনার ইমেইল লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ফোন নম্বর</label>
+                        <input type="tel" placeholder="আপনার ফোন নম্বর">
+                    </div>
+                    <div class="form-group">
+                        <label>বিষয়</label>
+                        <input type="text" placeholder="বিষয় লিখুন">
+                    </div>
+                    <div class="form-group">
+                        <label>বার্তা *</label>
+                        <textarea placeholder="আপনার বার্তা লিখুন" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">পাঠান</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>কেন্দুয়া সরকারি কলেজ সম্পর্কে</h3>
+                <p style="text-align: justify; line-height: 1.8; color: rgba(255,255,255,0.8);">
+                    ১৯৭০ সালে প্রতিষ্ঠিত কেন্দুয়া সরকারি কলেজ নেত্রকোনা জেলার অন্যতম বিখ্যাত শিক্ষা প্রতিষ্ঠান। আমরা মানসম্মত শিক্ষা প্রদানে প্রতিশ্রুতিবদ্ধ।
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>গুরুত্বপূর্ণ লিংক</h3>
+                <ul>
+                    <li><a href="#">শিক্ষা মন্ত্রণালয়</a></li>
+                    <li><a href="#">জাতীয় বিশ্ববিদ্যালয়</a></li>
+                    <li><a href="#">মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড</a></li>
+                    <li><a href="#">জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>দ্রুত লিংক</h3>
+                <ul>
+                    <li><a href="#admission">ভর্তি তথ্য</a></li>
+                    <li><a href="#notice">নোটিশ বোর্ড</a></li>
+                    <li><a href="#">পরীক্ষার ফলাফল</a></li>
+                    <li><a href="#">একাডেমিক ক্যালেন্ডার</a></li>
+                    <li><a href="#">ডাউনলোড</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>যোগাযোগ</h3>
+                <ul>
+                    <li>📍 কলেজ রোড, কেন্দুয়া, নেত্রকোনা-২৪৬০</li>
+                    <li>☎ 01752487569</li>
+                    <li>✉ info@kenduacollege.edu.bd</li>
+                    <li>🌐 www.kenduacollege.edu.bd</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; ২০২৬ কেন্দুয়া সরকারি কলেজ। সর্বস্বত্ব সংরক্ষিত।</p>
+            <p>Design & Developed by: Asraful islam Shakil</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

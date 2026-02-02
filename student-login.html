@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শিক্ষার্থী লগইন - কেন্দুয়া সরকারি কলেজ</title>
+    <link rel="stylesheet" href="student-login.css">
+</head>
+<body>
+     <!-- Login Page -->
+    <div id="loginPage">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="college-logo">
+                    <img src="Collage logo/Logo.jpeg" alt="College Logo">
+                </div>
+                <h1>কেন্দুয়া সরকারি কলেজ</h1>
+                <p>শিক্ষার্থী পোর্টাল</p>
+            </div>
+
+            <div class="login-body">
+                <h2 class="form-title">শিক্ষার্থী লগইন</h2>
+
+                <div id="alertBox" class="alert"></div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="regNumber">রেজিস্ট্রেশন নম্বর *</label>
+                        <input type="text" id="regNumber" placeholder="রেজিস্ট্রেশন নম্বর লিখুন" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">পাসওয়ার্ড *</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="পাসওয়ার্ড লিখুন" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword(event)">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="forgot-password-link">
+                        <a href="#" onclick="forgotPassword(); return false;">পাসওয়ার্ড ভুলে গেছেন?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">লগইন করুন</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage">
+        <div class="dashboard-header">
+            <div class="header-content">
+                <div class="header-info">
+                    <div class="header-logo-small">
+                        <img src="Collage logo/Logo.jpeg" alt="Logo">
+                    </div>
+                    <div class="college-name">
+                        <h2>কেন্দুয়া সরকারি কলেজ</h2>
+                        <p>শিক্ষার্থী ড্যাশবোর্ড</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">লগআউট</button>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img id="studentImage" class="profile-image" src="" alt="Student Photo">
+                    <h1 id="studentName" class="profile-name"></h1>
+                    <p id="studentReg" class="profile-reg"></p>
+                </div>
+
+                <div class="profile-body">
+                    <h3 class="section-title">ব্যক্তিগত তথ্য</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">পিতার নাম</div>
+                            <div id="fatherName" class="info-value"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">মাতার নাম</div>
+                            <div id="motherName" class="info-value"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">বিভাগ</div>
+                            <div id="department" class="info-value"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">শ্রেণি</div>
+                            <div id="class" class="info-value"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">রোল নম্বর</div>
+                            <div id="roll" class="info-value"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">মোবাইল নম্বর</div>
+                            <div id="mobile" class="info-value"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">ইমেইল</div>
+                            <div id="email" class="info-value"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">ঠিকানা</div>
+                            <div id="address" class="info-value"></div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">একাডেমিক তথ্য</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <h3>মোট উপস্থিতি</h3>
+                            <p id="attendance"></p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>চলতি সেশন</h3>
+                            <p id="session"></p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>জিপিএ</h3>
+                            <p id="gpa"></p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">পাসওয়ার্ড পরিবর্তন</h3>
+                    <div class="password-change-section">
+                        <div id="passwordAlert" class="alert"></div>
+                        <form id="changePasswordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">🔒 বর্তমান পাসওয়ার্ড</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="currentPassword" placeholder="বর্তমান পাসওয়ার্ড লিখুন" required>
+                                    <button type="button" class="toggle-password" onclick="toggleCurrentPassword(event)">👁️</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">🔑 নতুন পাসওয়ার্ড</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="newPassword" placeholder="নতুন পাসওয়ার্ড লিখুন (কমপক্ষে ৬ অক্ষর)" required>
+                                    <button type="button" class="toggle-password" onclick="toggleNewPassword(event)">👁️</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">✅ নতুন পাসওয়ার্ড নিশ্চিত করুন</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="confirmPassword" placeholder="আবার নতুন পাসওয়ার্ড লিখুন" required>
+                                    <button type="button" class="toggle-password" onclick="toggleConfirmPassword(event)">👁️</button>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">পাসওয়ার্ড পরিবর্তন করুন</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="student-login.js"></script>
+</body>
+</html>

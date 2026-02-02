@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পেমেন্ট v2 - কেন্দুয়া সরকারি কলেজ</title>
+    <link rel="stylesheet" href="payment-v2.css">
+</head>
+<body>
+    <div class="payment-wrapper">
+        <div class="payment-grid">
+            <!-- Left: Form Section -->
+            <div class="payment-form-section">
+                <div class="header-logo">
+                    <div class="logo-icon">
+                        <img src="Collage logo/Logo.jpeg" alt="কেন্দুয়া সরকারি কলেজ">
+                    </div>
+                    <div class="logo-text">
+                        <h2>কেন্দুয়া সরকারি কলেজ</h2>
+                        <p>স্মার্ট পেমেন্ট সিস্টেম</p>
+                    </div>
+                </div>
+
+                <!-- Step Indicator -->
+                <div class="step-indicator">
+                    <div class="step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">তথ্য</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">পেমেন্ট</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">নিশ্চিত</div>
+                    </div>
+                </div>
+
+                <form id="paymentFormV2">
+                    <!-- Step 1: Student Info -->
+                    <div class="form-step active" data-step="1">
+                        <h3 class="section-title">
+                            <img src="https://img.icons8.com/fluency/48/clipboard.png" alt="Info" class="title-icon">
+                            শিক্ষার্থীর তথ্য
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label>শিক্ষার্থী আইডি / রোল <span class="required">*</span></label>
+                            <input type="text" id="studentId" placeholder="আইডি বা রোল নম্বর" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>শিক্ষার্থীর নাম <span class="required">*</span></label>
+                            <input type="text" id="studentName" placeholder="সম্পূর্ণ নাম" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>শ্রেণী <span class="required">*</span></label>
+                            <select id="studentClass" required>
+                                <option value="">নির্বাচন করুন</option>
+                                <option value="xi">একাদশ শ্রেণী</option>
+                                <option value="xii">দ্বাদশ শ্রেণী</option>
+                                <option value="honours1">অনার্স ১ম বর্ষ</option>
+                                <option value="honours2">অনার্স ২য় বর্ষ</option>
+                                <option value="honours3">অনার্স ৩য় বর্ষ</option>
+                                <option value="honours4">অনার্স ৪র্থ বর্ষ</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>পেমেন্টের ধরন <span class="required">*</span></label>
+                            <select id="paymentType" required>
+                                <option value="">নির্বাচন করুন</option>
+                                <option value="admission" data-fee="5000">ভর্তি ফি - ৫,০০০ টাকা</option>
+                                <option value="monthly" data-fee="2000">মাসিক বেতন - ২,০০০ টাকা</option>
+                                <option value="exam" data-fee="1500">পরীক্ষা ফি - ১,৫০০ টাকা</option>
+                                <option value="semester" data-fee="8000">সেমিস্টার ফি - ৮,০০০ টাকা</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>মোবাইল নম্বর <span class="required">*</span></label>
+                            <input type="tel" id="mobile" placeholder="০১৭XXXXXXXX" required>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-primary" onclick="nextStep(2)">পরবর্তী →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Payment Method -->
+                    <div class="form-step" data-step="2">
+                        <h3 class="section-title">
+                            <img src="https://img.icons8.com/fluency/48/bank-card-back-side.png" alt="Payment" class="title-icon">
+                            পেমেন্ট মেথড
+                        </h3>
+                        
+                        <div class="payment-cards">
+                            <label class="payment-card">
+                                <input type="radio" name="paymentMethod" value="bkash" required>
+                                <div class="icon">
+                                    <img src="https://seeklogo.com/images/B/bkash-logo-835789094B-seeklogo.com.png" alt="বিকাশ">
+                                </div>
+                                <div class="name">বিকাশ</div>
+                            </label>
+                            
+                            <label class="payment-card">
+                                <input type="radio" name="paymentMethod" value="nagad">
+                                <div class="icon">
+                                    <img src="https://seeklogo.com/images/N/nagad-logo-7A70CCFEE0-seeklogo.com.png" alt="নগদ">
+                                </div>
+                                <div class="name">নগদ</div>
+                            </label>
+                            
+                            <label class="payment-card">
+                                <input type="radio" name="paymentMethod" value="rocket">
+                                <div class="icon">
+                                    <img src="https://seeklogo.com/images/D/dutch-bangla-rocket-logo-B4D1CC458D-seeklogo.com.png" alt="রকেট">
+                                </div>
+                                <div class="name">রকেট</div>
+                            </label>
+                            
+                            <label class="payment-card">
+                                <input type="radio" name="paymentMethod" value="card">
+                                <div class="icon">
+                                    <img src="https://img.icons8.com/fluency/48/bank-building.png" alt="ব্যাংক কার্ড">
+                                </div>
+                                <div class="name">ব্যাংক কার্ড</div>
+                            </label>
+                        </div>
+
+                        <div class="btn-group" style="margin-top: 30px;">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(1)">← পূর্ববর্তী</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(3)">পরবর্তী →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Confirmation -->
+                    <div class="form-step" data-step="3">
+                        <h3 class="section-title">
+                            <img src="https://img.icons8.com/fluency/48/checked.png" alt="Confirm" class="title-icon">
+                            নিশ্চিতকরণ
+                        </h3>
+                        
+                        <div class="student-info">
+                            <h4>পেমেন্ট তথ্য যাচাই করুন</h4>
+                            <div class="info-item">
+                                <span class="label">শিক্ষার্থী আইডি:</span>
+                                <span class="value" id="confirmStudentId">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">নাম:</span>
+                                <span class="value" id="confirmName">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">শ্রেণী:</span>
+                                <span class="value" id="confirmClass">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">পেমেন্ট মেথড:</span>
+                                <span class="value" id="confirmMethod">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">মোট পরিমাণ:</span>
+                                <span class="value" id="confirmTotal">-</span>
+                            </div>
+                        </div>
+
+                        <div class="btn-group" style="margin-top: 30px;">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← পূর্ববর্তী</button>
+                            <button type="submit" class="btn btn-primary">
+                                <img src="https://img.icons8.com/fluency/24/credit-card.png" alt="Pay" style="width: 20px; height: 20px; display: inline; margin-right: 5px;">
+                                পেমেন্ট সম্পন্ন করুন
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div class="success-animation" id="successMessage">
+                        <div class="success-icon">
+                            <img src="https://img.icons8.com/fluency/96/checkmark.png" alt="Success">
+                        </div>
+                        <h2 style="color: #10b981; margin-bottom: 15px;">পেমেন্ট সফল!</h2>
+                        <p style="color: #666; margin-bottom: 10px;">আপনার পেমেন্ট সফলভাবে সম্পন্ন হয়েছে।</p>
+                        <p style="font-weight: 600; font-size: 16px; color: #333;">রসিদ নম্বর: <span id="receiptNumber"></span></p>
+                        <div style="margin-top: 20px;">
+                            <button type="button" class="btn btn-primary" onclick="window.print()">
+                                <img src="https://img.icons8.com/fluency/24/print.png" alt="Print" style="width: 20px; height: 20px; display: inline; margin-right: 5px;">
+                                রসিদ প্রিন্ট করুন
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="back-home">
+                    <a href="index.html">← মূল পাতায় ফিরে যান</a>
+                </div>
+            </div>
+
+            <!-- Right: Summary Section -->
+            <div class="payment-summary-section">
+                <h3 class="summary-title">পেমেন্ট সামারি</h3>
+                
+                <div class="summary-card">
+                    <div class="label">মোট পরিমাণ</div>
+                    <div class="amount" id="summaryTotal">৬,০০০</div>
+                    <div class="label">টাকা</div>
+                </div>
+
+                <div class="fee-breakdown">
+                    <div class="fee-item">
+                        <span>মূল ফি:</span>
+                        <span id="summaryBaseFee">৫,০০০ টাকা</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>লাইব্রেরি ফি:</span>
+                        <span>৫০০ টাকা</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>প্রসেসিং ফি:</span>
+                        <span>৫০০ টাকা</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>মোট:</span>
+                        <span id="summaryTotalBottom">৬,০০০ টাকা</span>
+                    </div>
+                </div>
+
+                <div class="student-info">
+                    <h4>শিক্ষার্থীর তথ্য</h4>
+                    <div class="info-item">
+                        <span class="label">নাম:</span>
+                        <span class="value" id="summaryName">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">আইডি:</span>
+                        <span class="value" id="summaryId">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">শ্রেণী:</span>
+                        <span class="value" id="summaryClass">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="payment-v2.js"></script>
+</body>
+</html>

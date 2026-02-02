@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভর্তি আবেদন ফর্ম - কেন্দুয়া সরকারি কলেজ</title>
+    <link rel="stylesheet" href="admission.css">
+</head>
+<body>
+   <div class="admission-container">
+        <div class="form-header">
+            <div class="college-logo">
+                <img src="Collage logo/Logo.jpeg" alt="কেন্দুয়া সরকারি কলেজ লোগো">
+            </div>
+            <h1>কেন্দুয়া সরকারি কলেজ</h1>
+            <p>অনলাইন ভর্তি আবেদন ফর্ম ২০২৬</p>
+        </div>
+
+        <div class="form-body">
+            <div id="alertBox" class="alert"></div>
+
+            <div class="info-box">
+                <strong>📌 গুরুত্বপূর্ণ নির্দেশনা:</strong><br>
+                ✓ সকল তথ্য সঠিক ও স্পষ্টভাবে পূরণ করুন<br>
+                ✓ লাল তারকা (*) চিহ্নিত ফিল্ডগুলি বাধ্যতামূলক<br>
+                ✓ ছবি ও সকল ডকুমেন্ট PDF/JPG ফরম্যাটে আপলোড করুন<br>
+                ✓ আবেদন জমা দেওয়ার পর একটি রেজিস্ট্রেশন নম্বর পাবেন
+            </div>
+
+            <form id="admissionForm">
+                <!-- ব্যক্তিগত তথ্য -->
+                <h3 class="section-title">📝 ব্যক্তিগত তথ্য</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>শিক্ষার্থীর নাম (বাংলায়) <span class="required">*</span></label>
+                        <input type="text" name="nameBn" placeholder="যেমন: মোহাম্মদ রহিম" required>
+                    </div>
+                    <div class="form-group">
+                        <label>শিক্ষার্থীর নাম (ইংরেজিতে) <span class="required">*</span></label>
+                        <input type="text" name="nameEn" placeholder="যেমন: Mohammad Rahim" required>
+                    </div>
+                    <div class="form-group">
+                        <label>পিতার নাম <span class="required">*</span></label>
+                        <input type="text" name="fatherName" placeholder="পিতার নাম লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label>মাতার নাম <span class="required">*</span></label>
+                        <input type="text" name="motherName" placeholder="মাতার নাম লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label>জন্ম তারিখ <span class="required">*</span></label>
+                        <input type="date" name="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>লিঙ্গ <span class="required">*</span></label>
+                        <select name="gender" required>
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="male">পুরুষ</option>
+                            <option value="female">মহিলা</option>
+                            <option value="other">অন্যান্য</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ধর্ম <span class="required">*</span></label>
+                        <select name="religion" required>
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="islam">ইসলাম</option>
+                            <option value="hinduism">হিন্দু</option>
+                            <option value="buddhism">বৌদ্ধ</option>
+                            <option value="christianity">খ্রিস্টান</option>
+                            <option value="other">অন্যান্য</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>জাতীয়তা <span class="required">*</span></label>
+                        <input type="text" name="nationality" value="বাংলাদেশী" required>
+                    </div>
+                    <div class="form-group">
+                        <label>জন্ম নিবন্ধন নম্বর <span class="required">*</span></label>
+                        <input type="text" name="birthCertificate" placeholder="১৭ ডিজিটের নম্বর" required>
+                    </div>
+                    <div class="form-group">
+                        <label>মোবাইল নম্বর <span class="required">*</span></label>
+                        <input type="tel" name="mobile" placeholder="০১৭XXXXXXXX" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>ইমেইল</label>
+                        <input type="email" name="email" placeholder="example@email.com">
+                    </div>
+                </div>
+
+                <!-- ঠিকানা -->
+                <h3 class="section-title">🏠 স্থায়ী ঠিকানা</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>বিভাগ <span class="required">*</span></label>
+                        <select name="division" required>
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="dhaka">ঢাকা</option>
+                            <option value="chittagong">চট্টগ্রাম</option>
+                            <option value="rajshahi">রাজশাহী</option>
+                            <option value="khulna">খুলনা</option>
+                            <option value="barisal">বরিশাল</option>
+                            <option value="sylhet">সিলেট</option>
+                            <option value="rangpur">রংপুর</option>
+                            <option value="mymensingh">ময়মনসিংহ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>জেলা <span class="required">*</span></label>
+                        <input type="text" name="district" placeholder="যেমন: নেত্রকোনা" required>
+                    </div>
+                    <div class="form-group">
+                        <label>উপজেলা <span class="required">*</span></label>
+                        <input type="text" name="upazila" placeholder="যেমন: কেন্দুয়া" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ডাকঘর <span class="required">*</span></label>
+                        <input type="text" name="postOffice" placeholder="ডাকঘরের নাম" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>গ্রাম/রাস্তা <span class="required">*</span></label>
+                        <input type="text" name="village" placeholder="গ্রাম বা রাস্তার নাম" required>
+                    </div>
+                </div>
+
+                <!-- শিক্ষাগত যোগ্যতা -->
+                <h3 class="section-title">📚 শিক্ষাগত যোগ্যতা (SSC/সমমান)</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>পরীক্ষার নাম <span class="required">*</span></label>
+                        <select name="examName" required>
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="ssc">এসএসসি</option>
+                            <option value="dakhil">দাখিল</option>
+                            <option value="equivalent">সমমান</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>বোর্ড <span class="required">*</span></label>
+                        <select name="board" required>
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="dhaka">ঢাকা</option>
+                            <option value="chittagong">চট্টগ্রাম</option>
+                            <option value="rajshahi">রাজশাহী</option>
+                            <option value="jessore">যশোর</option>
+                            <option value="comilla">কুমিল্লা</option>
+                            <option value="sylhet">সিলেট</option>
+                            <option value="barisal">বরিশাল</option>
+                            <option value="dinajpur">দিনাজপুর</option>
+                            <option value="mymensingh">ময়মনসিংহ</option>
+                            <option value="madrasah">মাদ্রাসা</option>
+                            <option value="technical">কারিগরি</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>পাশের সন <span class="required">*</span></label>
+                        <input type="number" name="passingYear" placeholder="যেমন: 2025" min="2020" max="2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label>রোল নম্বর <span class="required">*</span></label>
+                        <input type="text" name="roll" placeholder="রোল নম্বর" required>
+                    </div>
+                    <div class="form-group">
+                        <label>রেজিস্ট্রেশন নম্বর <span class="required">*</span></label>
+                        <input type="text" name="registration" placeholder="রেজিস্ট্রেশন নম্বর" required>
+                    </div>
+                    <div class="form-group">
+                        <label>GPA/বিভাগ <span class="required">*</span></label>
+                        <input type="text" name="gpa" placeholder="যেমন: 5.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>বিষয় <span class="required">*</span></label>
+                        <select name="previousGroup" required>
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="science">বিজ্ঞান</option>
+                            <option value="humanities">মানবিক</option>
+                            <option value="commerce">ব্যবসায় শিক্ষা</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ভর্তির জন্য আবেদনকৃত বিষয় -->
+                <h3 class="section-title">🎯 ভর্তির জন্য আবেদনকৃত তথ্য</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>শ্রেণী <span class="required">*</span></label>
+                        <select name="applyingClass" required>
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="xi">একাদশ শ্রেণী (HSC)</option>
+                            <option value="honours1">স্নাতক (অনার্স) - প্রথম বর্ষ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>বিষয়/বিভাগ <span class="required">*</span></label>
+                        <select name="applyingGroup" required>
+                            <option value="">নির্বাচন করুন</option>
+                            <optgroup label="একাদশ শ্রেণী">
+                                <option value="science">বিজ্ঞান</option>
+                                <option value="humanities">মানবিক</option>
+                                <option value="commerce">ব্যবসায় শিক্ষা</option>
+                            </optgroup>
+                            <optgroup label="অনার্স">
+                                <option value="bangla">বাংলা</option>
+                                <option value="english">ইংরেজি</option>
+                                <option value="accounting">হিসাববিজ্ঞান</option>
+                                <option value="management">ব্যবস্থাপনা</option>
+                                <option value="political">রাষ্ট্রবিজ্ঞান</option>
+                                <option value="history">ইতিহাস</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>শিক্ষাবর্ষ <span class="required">*</span></label>
+                        <select name="academicYear" required>
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="2026">২০২৬</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ডকুমেন্ট আপলোড -->
+                <h3 class="section-title">📎 ডকুমেন্ট আপলোড</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>পাসপোর্ট সাইজ ছবি <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <label class="file-upload-btn" for="photo">ছবি নির্বাচন করুন</label>
+                            <input type="file" id="photo" name="photo" accept="image/*" required>
+                            <div class="file-name" id="photoName">কোনো ফাইল নির্বাচিত হয়নি</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>SSC মার্কশিট <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <label class="file-upload-btn" for="marksheet">মার্কশিট নির্বাচন করুন</label>
+                            <input type="file" id="marksheet" name="marksheet" accept=".pdf,.jpg,.jpeg,.png" required>
+                            <div class="file-name" id="marksheetName">কোনো ফাইল নির্বাচিত হয়নি</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>জন্ম নিবন্ধন সনদ <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <label class="file-upload-btn" for="birthCert">সনদ নির্বাচন করুন</label>
+                            <input type="file" id="birthCert" name="birthCert" accept=".pdf,.jpg,.jpeg,.png" required>
+                            <div class="file-name" id="birthCertName">কোনো ফাইল নির্বাচিত হয়নি</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- শর্তাবলী -->
+                <div class="form-group full-width" style="margin-top: 30px;">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">
+                            আমি ঘোষণা করছি যে, উপরে প্রদত্ত সকল তথ্য সত্য এবং সঠিক। কোনো তথ্য মিথ্যা প্রমাণিত হলে আমার ভর্তি বাতিল হবে এবং আমি এর জন্য সম্পূর্ণ দায়ী থাকব। আমি কলেজের সকল নিয়ম-কানুন মেনে চলতে সম্মত।
+                        </label>
+                    </div>
+                </div>
+
+                <!-- বাটন -->
+                <div class="btn-group">
+                    <button type="submit" class="submit-btn">📤 আবেদন জমা দিন</button>
+                    <button type="reset" class="reset-btn">🔄 রিসেট করুন</button>
+                </div>
+            </form>
+
+            <div class="back-home">
+                <a href="index.html">← মূল পাতায় ফিরে যান</a>
+            </div>
+        </div>
+    </div>
+
+ 
+    <script src="admission.js"></script>
+</body>
+</html>

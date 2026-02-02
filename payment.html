@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ফি পেমেন্ট - কেন্দুয়া সরকারি কলেজ</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+       <div class="payment-container">
+        <div class="payment-header">
+            <div class="payment-logo">
+                <img src="Collage logo/Logo.jpeg" alt="কেন্দুয়া সরকারি কলেজ লোগো">
+                </div>
+                <h1>কেন্দুয়া সরকারি কলেজ</h1>
+                <p>অনলাইন ফি পেমেন্ট সিস্টেম</p>
+            </div>
+
+            <div class="payment-body">
+                <div id="alertBox" class="alert"></div>
+
+                <div class="info-box">
+                    <img src="Payment Method Logo/alert.png" alt="Warning">
+                    <div>
+                        <strong>গুরুত্বপূর্ণ:</strong> পেমেন্ট করার আগে আপনার সকল তথ্য সঠিক কিনা যাচাই করুন। পেমেন্ট সফল হলে একটি রসিদ নম্বর পাবেন।
+                    </div>
+                </div>
+
+                <form id="paymentForm">
+                    <!-- শিক্ষার্থীর তথ্য -->
+                    <h3 class="section-title">
+                        <img src="Payment Method Logo/Student icon.png" alt="Student">
+                    শিক্ষার্থীর তথ্য
+                </h3>
+                
+                <div class="form-group">
+                    <label>শিক্ষার্থীর নাম <span class="required">*</span></label>
+                    <input type="text" name="studentName" placeholder="সম্পূর্ণ নাম লিখুন" required>
+                </div>
+
+                <div class="form-group">
+                    <label>শিক্ষার্থী আইডি / রোল নম্বর <span class="required">*</span></label>
+                    <input type="text" name="studentId" placeholder="আইডি বা রোল নম্বর" required>
+                </div>
+
+                <div class="form-group">
+                    <label>শ্রেণী / কোর্স <span class="required">*</span></label>
+                    <select name="class" id="classSelect" required>
+                        <option value="">নির্বাচন করুন</option>
+                        <option value="xi-science">একাদশ - বিজ্ঞান</option>
+                        <option value="xi-humanities">একাদশ - মানবিক</option>
+                        <option value="xi-commerce">একাদশ - ব্যবসায়</option>
+                        <option value="xii-science">দ্বাদশ - বিজ্ঞান</option>
+                        <option value="xii-humanities">দ্বাদশ - মানবিক</option>
+                        <option value="xii-commerce">দ্বাদশ - ব্যবসায়</option>
+                        <option value="honours1">অনার্স ১ম বর্ষ</option>
+                        <option value="honours2">অনার্স ২য় বর্ষ</option>
+                        <option value="honours3">অনার্স ৩য় বর্ষ</option>
+                        <option value="honours4">অনার্স ৪র্থ বর্ষ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>পেমেন্টের ধরন <span class="required">*</span></label>
+                    <select name="paymentType" id="paymentType" required>
+                        <option value="">নির্বাচন করুন</option>
+                        <option value="admission">ভর্তি ফি</option>
+                        <option value="monthly">মাসিক বেতন</option>
+                        <option value="exam">পরীক্ষা ফি</option>
+                        <option value="library">লাইব্রেরি ফি</option>
+                        <option value="sports">ক্রীড়া ফি</option>
+                        <option value="other">অন্যান্য</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>মোবাইল নম্বর <span class="required">*</span></label>
+                    <input type="tel" name="mobile" placeholder="০১৭XXXXXXXX" required>
+                </div>
+
+                <!-- ফি বিবরণ -->
+                <h3 class="section-title">
+                    <img src="Payment Method Logo/money.png" alt="Money">
+                    ফি বিবরণ
+                </h3>
+                <div class="fee-details">
+                    <div class="fee-item">
+                        <span>মূল ফি:</span>
+                        <span id="baseFee">৫,০০০ টাকা</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>লাইব্রেরি ফি:</span>
+                        <span>৫০০ টাকা</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>ক্রীড়া ফি:</span>
+                        <span>৩০০ টাকা</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>পরিষেবা চার্জ:</span>
+                        <span>২০০ টাকা</span>
+                    </div>
+                    <div class="fee-item">
+                        <span>মোট পরিমাণ:</span>
+                        <span id="totalAmount">৬,০০০ টাকা</span>
+                    </div>
+                </div>
+
+                <!-- পেমেন্ট মেথড -->
+                <h3 class="section-title">
+                    <img src="Payment Method Logo/Payment icon.png" alt="Payment">
+                    পেমেন্ট মেথড নির্বাচন করুন
+                </h3>
+                <div class="payment-methods">
+                    <label class="payment-method">
+                        <input type="radio" name="paymentMethod" value="bkash" required>
+                        <div class="method-content">
+                            <div class="icon">
+                                <img src="Payment Method Logo/bikash logo (2).png" alt="বিকাশ">
+                            </div>
+                            <div class="name">বিকাশ</div>
+                        </div>
+                    </label>
+                    
+                    <label class="payment-method">
+                        <input type="radio" name="paymentMethod" value="nagad">
+                        <div class="method-content">
+                            <div class="icon">
+                                <img src="Payment Method Logo/Nagad Logo (2).png" alt="নগদ">
+                            </div>
+                            <div class="name">নগদ</div>
+                        </div>
+                    </label>
+                    
+                    <label class="payment-method">
+                        <input type="radio" name="paymentMethod" value="rocket">
+                        <div class="method-content">
+                            <div class="icon">
+                                <img src="Payment Method Logo/Rocket logo.png" alt="রকেট">
+                            </div>
+                            <div class="name">রকেট</div>
+                        </div>
+                    </label>
+                    
+                    <label class="payment-method">
+                        <input type="radio" name="paymentMethod" value="bank">
+                        <div class="method-content">
+                            <div class="icon">
+                                <img src="Payment Method Logo/Bank logo.png" alt="ব্যাংক">
+                            </div>
+                            <div class="name">ব্যাংক কার্ড</div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- মোবাইল ব্যাংকিং ফিল্ড -->
+                <div class="mobile-banking-fields" id="mobileBankingFields">
+                    <div class="form-group">
+                        <label>মোবাইল ব্যাংকিং নম্বর <span class="required">*</span></label>
+                        <input type="tel" name="bankingNumber" placeholder="০১৭XXXXXXXX">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>ট্রানজেকশন আইডি</label>
+                        <input type="text" name="transactionId" placeholder="TXN123456789">
+                        <small style="color: #666; font-size: 13px; display: block; margin-top: 5px;">
+                            * পেমেন্ট সম্পন্ন করার পর ট্রানজেকশন আইডি দিন
+                        </small>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <img src="Payment Method Logo/payment icon 2.png" alt="Payment">
+                    পেমেন্ট করুন
+                </button>
+            </form>
+
+            <div class="back-home">
+                <a href="index.html">← মূল পাতায় ফিরে যান</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+</html>
